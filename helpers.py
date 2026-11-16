@@ -1,6 +1,7 @@
 import random
 import string
 
+import allure
 import requests
 
 from data.urls import REGISTER_ENDPOINT, USER_ENDPOINT
@@ -16,6 +17,7 @@ def generate_unique_email() -> str:
     return f'ui_{generate_random_string(10)}@yandex.ru'
 
 
+@allure.step('Создать пользователя через API')
 def create_user_via_api() -> dict:
     """Создаёт пользователя через API и возвращает email, password, name, token."""
     payload = {
@@ -33,6 +35,7 @@ def create_user_via_api() -> dict:
     }
 
 
+@allure.step('Удалить пользователя через API')
 def delete_user_via_api(token: str):
     """Удаляет пользователя через API по токену."""
     if token:
